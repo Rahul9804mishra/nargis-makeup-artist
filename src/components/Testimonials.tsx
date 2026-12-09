@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { ChevronLeft, ChevronRight, Star, Quote } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 
 const testimonials = [
   {
@@ -39,124 +39,129 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [current, setCurrent] = useState(0);
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
+
+  const next = useCallback(() => setCurrent((p) => (p + 1) % testimonials.length), []);
+  const prev = useCallback(() => setCurrent((p) => (p - 1 + testimonials.length) % testimonials.length), []);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handlePrevious = () => {
-    setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % testimonials.length);
-  };
+    const t = setInterval(next, 5500);
+    return () => clearInterval(t);
+  }, [next]);
 
   return (
-    <section className="py-20 bg-gradient-to-br from-[--burgundy] to-[--maroon] relative overflow-hidden">
-      {/* Decorative Background */}
-      <div className="absolute inset-0 opacity-10">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute rounded-full bg-white"
-            style={{
-              width: Math.random() * 100 + 50,
-              height: Math.random() * 100 + 50,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              filter: 'blur(40px)',
-            }}
+    <section id="testimonials" className="py-24 lg:py-32 bg-white">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
+
+        {/* Header */}
+        <div className="text-center max-w-xl mx-auto mb-16" ref={ref}>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="label-gold mb-3"
+          >
+            Client Testimonials
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-serif text-[2.2rem] lg:text-[2.8rem] font-bold text-[#342820]"
+          >
+            What Clients Say
+          </motion.h2>
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={inView ? { scaleX: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="origin-center w-12 h-px bg-[#C5A46D] mt-5 mx-auto"
           />
-        ))}
-      </div>
+        </div>
 
-      <div className="container mx-auto px-4 relative z-10">
+        {/* Testimonial carousel */}
         <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.7, delay: 0.2 }}
+          className="max-w-3xl mx-auto"
         >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-white mb-4">
-            What Our Clients Say
-          </h2>
-          <div className="w-24 h-1 bg-[--gold] mx-auto mb-6"></div>
-          <p className="text-[--champagne] text-lg">
-            Real experiences from real clients
-          </p>
-        </motion.div>
+          <div className="relative">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
+                transition={{ duration: 0.4 }}
+                className="bg-[#FAF7F2] rounded-2xl p-8 lg:p-12 border border-[#E8DDD6] text-center"
+              >
+                {/* Decorative quote */}
+                <div className="font-serif text-[6rem] leading-none text-[#C5A46D]/20 mb-2 select-none">"</div>
 
-        <div className="max-w-4xl mx-auto relative">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentIndex}
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              transition={{ duration: 0.5 }}
-              className="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 md:p-12"
+                {/* Stars */}
+                <div className="flex justify-center gap-1 mb-6 -mt-8">
+                  {Array.from({ length: testimonials[current].rating }).map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-[#C5A46D] text-[#C5A46D]" />
+                  ))}
+                </div>
+
+                {/* Text */}
+                <p className="font-serif text-[1.2rem] lg:text-[1.4rem] text-[#342820] leading-relaxed italic mb-8">
+                  &ldquo;{testimonials[current].text}&rdquo;
+                </p>
+
+                {/* Divider */}
+                <div className="w-8 h-px bg-[#C5A46D] mx-auto mb-6" />
+
+                {/* Client info */}
+                <p className="font-semibold text-[#342820] text-sm">{testimonials[current].name}</p>
+                <p className="text-xs text-[#C5A46D] tracking-wide uppercase mt-1">{testimonials[current].service}</p>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Navigation arrows */}
+            <button
+              onClick={prev}
+              className="absolute -left-5 lg:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E8DDD6] flex items-center justify-center text-[#342820] hover:border-[#C5A46D] hover:text-[#C5A46D] transition-all shadow-sm"
             >
-              <Quote className="w-16 h-16 text-[--gold] mb-6" />
-              
-              <div className="flex mb-4">
-                {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                  <Star key={i} className="w-6 h-6 text-[--gold] fill-current" />
-                ))}
-              </div>
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={next}
+              className="absolute -right-5 lg:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white border border-[#E8DDD6] flex items-center justify-center text-[#342820] hover:border-[#C5A46D] hover:text-[#C5A46D] transition-all shadow-sm"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
 
-              <p className="text-white text-xl md:text-2xl font-light mb-8 leading-relaxed">
-                "{testimonials[currentIndex].text}"
-              </p>
-
-              <div className="border-t border-white/20 pt-6">
-                <p className="text-[--gold] font-semibold text-lg">
-                  {testimonials[currentIndex].name}
-                </p>
-                <p className="text-[--champagne] text-sm">
-                  {testimonials[currentIndex].service}
-                </p>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation Buttons */}
-          <button
-            onClick={handlePrevious}
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 md:-translate-x-16 w-12 h-12 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all"
-          >
-            <ChevronLeft size={24} />
-          </button>
-
-          <button
-            onClick={handleNext}
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 md:translate-x-16 w-12 h-12 bg-white/20 backdrop-blur-md border border-white/30 rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-all"
-          >
-            <ChevronRight size={24} />
-          </button>
-
-          {/* Dots Indicator */}
+          {/* Dots */}
           <div className="flex justify-center gap-2 mt-8">
-            {testimonials.map((_, index) => (
+            {testimonials.map((_, i) => (
               <button
-                key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  index === currentIndex ? 'bg-[--gold] w-8' : 'bg-white/30'
+                key={i}
+                onClick={() => setCurrent(i)}
+                className={`rounded-full transition-all duration-300 ${
+                  i === current ? 'bg-[#C5A46D] w-6 h-2' : 'bg-[#E8DDD6] w-2 h-2 hover:bg-[#C5A46D]/50'
                 }`}
               />
             ))}
           </div>
-        </div>
+
+          {/* Google Reviews link */}
+          <div className="text-center mt-10">
+            <a
+              href="https://www.google.com/search?q=Nargis+Makeup+Artist+Lucknow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-[#7A6558] hover:text-[#C5A46D] transition-colors border-b border-[#E8DDD6] hover:border-[#C5A46D] pb-0.5"
+            >
+              View all reviews on Google
+              <ChevronRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

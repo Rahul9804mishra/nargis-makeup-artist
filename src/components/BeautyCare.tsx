@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Check } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 
 const beautyServices = [
   { name: 'Facial', price: '₹299 से', popular: false },
@@ -15,80 +15,92 @@ const beautyServices = [
 ];
 
 export default function BeautyCare() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 });
 
   return (
-    <section className="py-20 bg-gradient-to-br from-[--cream] to-white">
-      <div className="container mx-auto px-4">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-[--burgundy] mb-4">
-            Beauty Care
-          </h2>
-          <p className="text-gray-600 text-lg">
-            Professional care for your everyday beauty
-          </p>
-        </motion.div>
+    <section className="py-24 lg:py-28" style={{ backgroundColor: '#FAF7F2' }}>
+      <div className="max-w-5xl mx-auto px-5 lg:px-8">
 
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-6">
-            {beautyServices.map((service, index) => (
-              <motion.div
-                key={service.name}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -20 : 20 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className={`relative bg-white p-6 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 border-2 ${
-                  service.popular ? 'border-[--gold]' : 'border-transparent'
-                }`}
-              >
-                {service.popular && (
-                  <div className="absolute -top-3 -right-3 bg-[--gold] text-white px-3 py-1 rounded-full text-xs font-bold">
-                    Popular
-                  </div>
-                )}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 gradient-burgundy rounded-full flex items-center justify-center flex-shrink-0">
-                      <Check className="w-5 h-5 text-white" />
-                    </div>
-                    <h3 className="font-semibold text-[--dark] text-lg">
-                      {service.name}
-                    </h3>
-                  </div>
-                  <div className="text-[--burgundy] font-bold text-xl">
-                    {service.price}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-
-          <motion.div
+        {/* Header */}
+        <div className="text-center mb-14" ref={ref}>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="label-gold mb-3"
+          >
+            Everyday Beauty
+          </motion.p>
+          <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.8 }}
-            className="mt-8 text-center"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-serif text-[2.2rem] lg:text-[2.8rem] font-bold text-[#342820]"
           >
-            <p className="text-sm text-gray-500 mb-6">
-              * Prices may vary depending on service requirements
-            </p>
-            <a
-              href="#contact"
-              className="gradient-burgundy text-white px-8 py-3 rounded-full font-medium hover:shadow-lg transform hover:scale-105 transition-all duration-300 inline-block"
-            >
-              Book Beauty Service
-            </a>
-          </motion.div>
+            Beauty Care Services
+          </motion.h2>
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={inView ? { scaleX: 1, opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="origin-center w-12 h-px bg-[#C5A46D] mt-5 mx-auto"
+          />
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="text-sm text-[#7A6558] mt-5"
+          >
+            Professional care for your everyday beauty needs
+          </motion.p>
         </div>
+
+        {/* Service list */}
+        <div className="grid sm:grid-cols-2 gap-4 mb-10">
+          {beautyServices.map((service, i) => (
+            <motion.div
+              key={service.name}
+              initial={{ opacity: 0, y: 20 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 + i * 0.07 }}
+              className={`relative flex items-center justify-between bg-white rounded-xl px-6 py-4 border transition-all duration-300 hover:shadow-md ${
+                service.popular
+                  ? 'border-[#C5A46D] shadow-sm'
+                  : 'border-[#E8DDD6] hover:border-[#C5A46D]'
+              }`}
+            >
+              {service.popular && (
+                <span className="absolute -top-2.5 -right-2 bg-[#C5A46D] text-white text-[0.6rem] px-2.5 py-0.5 rounded-full font-semibold tracking-wide">
+                  Popular
+                </span>
+              )}
+              <div className="flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-[#C5A46D] flex-shrink-0" />
+                <span className="text-sm font-medium text-[#342820]">{service.name}</span>
+              </div>
+              <span className="font-bold text-[#C5A46D] text-sm">{service.price}</span>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Footer note + CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.5, delay: 0.6 }}
+          className="text-center"
+        >
+          <p className="text-xs text-[#7A6558] mb-6">* Prices may vary depending on requirements</p>
+          <a
+            href="https://wa.me/918303407836?text=Hello%20Nargis%20Makeup%20Artist%2C%20I%20would%20like%20to%20enquire%20about%20beauty%20care%20services."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-gold inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Book Beauty Service
+          </a>
+        </motion.div>
       </div>
     </section>
   );

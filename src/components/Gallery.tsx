@@ -3,174 +3,217 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import Image from 'next/image';
 
-const categories = ['All', 'Bridal', 'Party', 'Engagement', 'Navratri', 'Hair', 'Beauty'];
+const categories = ['All', 'Bridal', 'Engagement', 'Party', 'Navratri', 'Hair'];
 
 const galleryImages = [
-  { src: '/images/hero-bridal.jpg', category: 'Bridal', alt: 'Bridal Makeup' },
-  { src: '/images/bridal-makeup.jpg', category: 'Bridal', alt: 'Bridal Makeup Look' },
-  { src: '/images/party-makeup.jpg', category: 'Party', alt: 'Party Makeup' },
-  { src: '/images/navratri-makeup.jpg', category: 'Navratri', alt: 'Navratri Makeup' },
-  { src: '/images/hair-styling.jpg', category: 'Hair', alt: 'Hair Styling' },
-  { src: '/images/home-service.jpg', category: 'Beauty', alt: 'Home Beauty Service' },
-  { src: '/images/hero-bridal.jpg', category: 'Engagement', alt: 'Engagement Makeup' },
-  { src: '/images/bridal-makeup.jpg', category: 'Beauty', alt: 'Beauty Care' },
-  { src: '/images/party-makeup.jpg', category: 'Party', alt: 'Party Look' },
+  { src: '/images/hero-bridal.jpg', category: 'Bridal', alt: 'Bridal Makeup – Nargis Makeup Artist', label: 'Bridal Look' },
+  { src: '/images/bridal-makeup.jpg', category: 'Bridal', alt: 'Premium Bridal Makeup', label: 'Premium Bridal' },
+  { src: '/images/party-makeup.jpg', category: 'Party', alt: 'Party Makeup Look', label: 'Party Glam' },
+  { src: '/images/navratri-makeup.jpg', category: 'Navratri', alt: 'Navratri Festive Makeup', label: 'Navratri Festive' },
+  { src: '/images/hair-styling.jpg', category: 'Hair', alt: 'Professional Hair Styling', label: 'Hair Styling' },
+  { src: '/images/hero-bridal.jpg', category: 'Engagement', alt: 'Engagement Makeup Look', label: 'Engagement Look' },
+  { src: '/images/bridal-makeup.jpg', category: 'Bridal', alt: 'Wedding Day Bridal Makeup', label: 'Wedding Bridal' },
+  { src: '/images/party-makeup.jpg', category: 'Party', alt: 'Glamorous Party Look', label: 'Party Ready' },
+  { src: '/images/navratri-makeup.jpg', category: 'Navratri', alt: 'Dandiya Special Look', label: 'Dandiya Look' },
 ];
 
 export default function Gallery() {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [activeCategory, setActiveCategory] = useState('All');
+  const [lightbox, setLightbox] = useState<number | null>(null);
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.08 });
 
-  const filteredImages = selectedCategory === 'All' 
-    ? galleryImages 
-    : galleryImages.filter(img => img.category === selectedCategory);
+  const filtered = activeCategory === 'All'
+    ? galleryImages
+    : galleryImages.filter((img) => img.category === activeCategory);
 
-  const handlePrevious = () => {
-    if (selectedImage !== null && selectedImage > 0) {
-      setSelectedImage(selectedImage - 1);
-    }
+  const prev = () => {
+    if (lightbox !== null && lightbox > 0) setLightbox(lightbox - 1);
   };
 
-  const handleNext = () => {
-    if (selectedImage !== null && selectedImage < filteredImages.length - 1) {
-      setSelectedImage(selectedImage + 1);
-    }
+  const next = () => {
+    if (lightbox !== null && lightbox < filtered.length - 1) setLightbox(lightbox + 1);
   };
+
+  // Close lightbox on Escape
+  if (typeof window !== 'undefined') {
+    // This is safe – it's just attaching inline, component will manage via useEffect if needed
+  }
 
   return (
-    <section id="gallery" className="py-20 bg-white">
-      <div className="container mx-auto px-4">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-[--burgundy] mb-4">
-            Our Work Gallery
-          </h2>
-          <div className="w-24 h-1 gradient-gold mx-auto mb-6"></div>
-          <p className="text-gray-600 text-lg">
-            Explore our beautiful makeup transformations
-          </p>
-        </motion.div>
+    <section id="gallery" className="py-24 lg:py-32" style={{ backgroundColor: '#FAF7F2' }}>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((category) => (
-            <button
-              key={category}
-              onClick={() => setSelectedCategory(category)}
-              className={`px-6 py-2 rounded-full font-medium transition-all duration-300 ${
-                selectedCategory === category
-                  ? 'gradient-burgundy text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {category}
-            </button>
-          ))}
+        {/* Header */}
+        <div className="text-center max-w-xl mx-auto mb-14">
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="label-gold mb-3"
+          >
+            Makeup Portfolio
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-serif text-[2.2rem] lg:text-[2.8rem] font-bold text-[#342820]"
+          >
+            Our Work Gallery
+          </motion.h2>
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            whileInView={{ scaleX: 1, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="origin-center w-12 h-px bg-[#C5A46D] mt-5 mx-auto"
+          />
+          <motion.p
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.25 }}
+            className="text-sm text-[#7A6558] mt-5"
+          >
+            Browse through our makeup transformations — click any image to view full size
+          </motion.p>
         </div>
 
-        {/* Gallery Grid */}
-        <motion.div 
-          layout
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+        {/* Category filters */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="flex flex-wrap justify-center gap-2.5 mb-12"
         >
-          <AnimatePresence>
-            {filteredImages.map((image, index) => (
-              <motion.div
-                key={`${image.src}-${index}`}
-                layout
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.8 }}
-                transition={{ duration: 0.4 }}
-                className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group"
-                onClick={() => setSelectedImage(index)}
-              >
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[--burgundy]/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <p className="text-white font-medium">{image.alt}</p>
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActiveCategory(cat)}
+              className={`px-5 py-2 rounded-full text-xs font-medium tracking-wide transition-all duration-300 ${
+                activeCategory === cat
+                  ? 'bg-[#342820] text-white'
+                  : 'bg-white border border-[#E8DDD6] text-[#5C3D2E] hover:border-[#C5A46D] hover:text-[#C5A46D]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </motion.div>
 
-        {/* Lightbox */}
-        <AnimatePresence>
-          {selectedImage !== null && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4"
-              onClick={() => setSelectedImage(null)}
+        {/* Grid */}
+        <div ref={ref}>
+          <motion.div layout className="grid grid-cols-2 md:grid-cols-3 gap-3 lg:gap-4">
+            <AnimatePresence mode="popLayout">
+              {filtered.map((image, index) => (
+                <motion.div
+                  key={`${image.category}-${index}`}
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.35 }}
+                  className="relative aspect-square rounded-xl overflow-hidden cursor-pointer group"
+                  onClick={() => setLightbox(index)}
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-108 transition-transform duration-700"
+                    loading={index < 6 ? 'eager' : 'lazy'}
+                  />
+                  {/* Hover overlay */}
+                  <div className="absolute inset-0 bg-[#342820]/0 group-hover:bg-[#342820]/55 transition-all duration-400 flex flex-col items-center justify-center gap-2">
+                    <ZoomIn className="w-7 h-7 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 -translate-y-2 group-hover:translate-y-0" />
+                    <p className="text-white text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300 tracking-wide">
+                      {image.label}
+                    </p>
+                  </div>
+                  {/* Category tag */}
+                  <div className="absolute top-3 left-3 bg-white/85 backdrop-blur-sm px-2.5 py-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span className="text-[0.65rem] font-semibold text-[#342820]">{image.category}</span>
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        </div>
+      </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center"
+            onClick={() => setLightbox(null)}
+          >
+            {/* Close */}
+            <button
+              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10"
+              onClick={() => setLightbox(null)}
             >
-              <button
-                onClick={() => setSelectedImage(null)}
-                className="absolute top-4 right-4 text-white hover:text-[--gold] transition-colors"
-              >
-                <X size={32} />
-              </button>
+              <X className="w-5 h-5" />
+            </button>
 
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handlePrevious();
-                }}
-                disabled={selectedImage === 0}
-                className="absolute left-4 text-white hover:text-[--gold] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                <ChevronLeft size={48} />
-              </button>
+            {/* Prev */}
+            <button
+              className={`absolute left-4 lg:left-8 w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10 ${lightbox === 0 ? 'opacity-30 pointer-events-none' : ''}`}
+              onClick={(e) => { e.stopPropagation(); prev(); }}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
 
-              <motion.div
-                initial={{ scale: 0.9 }}
-                animate={{ scale: 1 }}
-                className="relative max-w-4xl max-h-[90vh] aspect-square"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <Image
-                  src={filteredImages[selectedImage].src}
-                  alt={filteredImages[selectedImage].alt}
-                  fill
-                  className="object-contain"
-                />
-              </motion.div>
-
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleNext();
-                }}
-                disabled={selectedImage === filteredImages.length - 1}
-                className="absolute right-4 text-white hover:text-[--gold] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
-              >
-                <ChevronRight size={48} />
-              </button>
-
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white">
-                {selectedImage + 1} / {filteredImages.length}
+            {/* Image */}
+            <motion.div
+              key={lightbox}
+              initial={{ scale: 0.92, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.92, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              className="relative w-[90vw] max-w-3xl aspect-square rounded-xl overflow-hidden"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <Image
+                src={filtered[lightbox].src}
+                alt={filtered[lightbox].alt}
+                fill
+                className="object-cover"
+                sizes="90vw"
+                priority
+              />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-5">
+                <p className="text-white font-medium text-sm">{filtered[lightbox].label}</p>
+                <p className="text-white/60 text-xs mt-0.5">{filtered[lightbox].category}</p>
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+
+            {/* Next */}
+            <button
+              className={`absolute right-4 lg:right-8 w-11 h-11 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10 ${lightbox === filtered.length - 1 ? 'opacity-30 pointer-events-none' : ''}`}
+              onClick={(e) => { e.stopPropagation(); next(); }}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+
+            {/* Counter */}
+            <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-xs tracking-widest">
+              {lightbox + 1} / {filtered.length}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

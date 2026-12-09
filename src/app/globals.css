@@ -2,84 +2,168 @@
 
 @layer base {
   :root {
-    --burgundy: #6d1c3e;
-    --maroon: #8b1538;
-    --gold: #d4af37;
-    --champagne: #f7e7ce;
-    --cream: #fdf8f3;
-    --pink: #ffc7d8;
-    --dark: #1a0a0e;
+    /* Premium Luxury Palette */
+    --ivory: #FAF7F2;
+    --gold: #C5A46D;
+    --gold-light: #D4B896;
+    --gold-dark: #A88B54;
+    --blush: #EBD9D5;
+    --brown: #342820;
+    --brown-light: #5C3D2E;
+    --white: #FFFFFF;
+    --text-dark: #1C1008;
+    --text-mid: #4A3728;
+    --text-light: #7A6558;
+    --border: #E8DDD6;
   }
 
-  * {
+  html {
     scroll-behavior: smooth;
   }
 
+  * {
+    box-sizing: border-box;
+  }
+
   body {
-    @apply bg-[--cream] text-[--dark];
-    font-family: var(--font-poppins), sans-serif;
+    background-color: var(--ivory);
+    color: var(--text-dark);
+    font-family: var(--font-poppins), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-playfair), serif;
+    font-family: var(--font-playfair), Georgia, serif;
+    color: var(--brown);
+  }
+
+  ::selection {
+    background-color: var(--gold);
+    color: var(--white);
   }
 }
 
 @layer utilities {
-  .gradient-burgundy {
-    background: linear-gradient(135deg, var(--burgundy) 0%, var(--maroon) 100%);
+  /* Gold Button */
+  .btn-gold {
+    background: var(--gold);
+    color: var(--white);
+    transition: all 0.3s ease;
+  }
+  .btn-gold:hover {
+    background: var(--gold-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(197, 164, 109, 0.35);
   }
 
-  .gradient-gold {
-    background: linear-gradient(135deg, var(--gold) 0%, #e8c068 100%);
+  /* Outline Button */
+  .btn-outline {
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    transition: all 0.3s ease;
+  }
+  .btn-outline:hover {
+    background: var(--gold);
+    color: var(--white);
+    transform: translateY(-1px);
   }
 
-  .text-gradient-gold {
-    @apply bg-gradient-to-r from-[--gold] to-yellow-300 bg-clip-text text-transparent;
+  /* Section divider */
+  .divider-gold {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    display: inline-block;
   }
 
-  .shimmer {
-    position: relative;
-    overflow: hidden;
+  /* Luxury card */
+  .card-luxury {
+    background: var(--white);
+    border: 1px solid var(--border);
+    transition: all 0.4s ease;
+  }
+  .card-luxury:hover {
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(52, 40, 32, 0.08);
+    transform: translateY(-4px);
   }
 
-  .shimmer::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
-    animation: shimmer 3s infinite;
+  /* Text styles */
+  .label-gold {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: var(--font-poppins), sans-serif;
+    font-weight: 500;
   }
 
-  @keyframes shimmer {
-    0% { left: -100%; }
-    100% { left: 100%; }
+  .section-title {
+    font-family: var(--font-playfair), serif;
+    color: var(--brown);
+    line-height: 1.2;
   }
 
-  .glass-effect {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Overlay for images */
+  .img-overlay {
+    background: linear-gradient(to top, rgba(52, 40, 32, 0.7) 0%, transparent 60%);
+  }
+
+  /* Focus ring */
+  .focus-gold:focus {
+    outline: none;
+    ring: 2px;
+    ring-color: var(--gold);
+    border-color: var(--gold);
   }
 }
 
-/* Custom scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: var(--cream);
+  background: var(--ivory);
 }
-
 ::-webkit-scrollbar-thumb {
-  background: var(--burgundy);
-  border-radius: 5px;
+  background: var(--gold);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-dark);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--maroon);
+/* Input base */
+input, textarea, select {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Fade in animation */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease forwards;
 }

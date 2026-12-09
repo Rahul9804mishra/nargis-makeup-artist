@@ -1,252 +1,157 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { ArrowRight, MessageCircle } from 'lucide-react';
 import Image from 'next/image';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 
 export default function Hero() {
+  const handleNav = (href: string) => {
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[--cream] via-[--champagne] to-[--cream]"
+      className="relative min-h-screen flex items-center overflow-hidden"
+      style={{ backgroundColor: '#FAF7F2' }}
     >
-      {/* Background Image */}
+      {/* Full-bleed background image – right half */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero-bridal.jpg"
-          alt="Nargis Makeup Artist"
-          fill
-          sizes="100vw"
-          className="object-cover opacity-15"
-          priority
-        />
-
-        <div className="absolute inset-0 bg-gradient-to-r from-[--cream]/95 via-[--cream]/85 to-[--cream]/30" />
-      </div>
-
-      {/* Decorative floating particles */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
-        {[...Array(15)].map((_, i) => (
-          <motion.div
-            key={i}
-            className="absolute w-2 h-2 rounded-full bg-[--gold]/30"
-            initial={{
-              y: -100,
-              x: `${(i * 73) % 100}%`,
-            }}
-            animate={{
-              y: '110vh',
-            }}
-            transition={{
-              duration: 12 + (i % 5),
-              repeat: Infinity,
-              ease: 'linear',
-              delay: i * 0.4,
-            }}
+        <div className="absolute right-0 top-0 h-full w-full lg:w-[58%]">
+          <Image
+            src="/images/hero-bridal.jpg"
+            alt="Nargis Makeup Artist – Bridal Makeup Lucknow"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            className="object-cover object-top"
           />
-        ))}
+          {/* gradient fade to ivory */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2] via-[#FAF7F2]/60 to-transparent lg:from-[#FAF7F2] lg:via-[#FAF7F2]/30 lg:to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2]/80 via-transparent to-transparent" />
+        </div>
       </div>
 
-      {/* Main Content */}
-      <div className="container mx-auto px-4 relative z-10 py-28">
-        <div className="grid md:grid-cols-2 gap-12 lg:gap-16 items-center">
+      {/* Decorative gold line – top */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-[#C5A46D]/30 z-10" />
 
-          {/* LEFT CONTENT */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
+      {/* Content */}
+      <div className="relative z-10 max-w-7xl mx-auto px-5 lg:px-8 w-full pt-28 pb-20 lg:py-0 min-h-screen flex items-center">
+        <div className="max-w-[600px]">
+
+          {/* Label */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="label-gold mb-5"
           >
+            Premium Beauty Services · Lucknow
+          </motion.p>
 
-            {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="mb-5"
-            >
-              <span className="inline-flex items-center px-5 py-2.5 bg-[--burgundy]/10 text-[--burgundy] rounded-full text-sm font-semibold">
-                ✨ Premium Beauty Services
-              </span>
-            </motion.div>
+          {/* Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="font-serif text-[3.2rem] sm:text-[4rem] lg:text-[5rem] leading-[1.08] font-bold text-[#342820] mb-2"
+          >
+            Where Beauty
+          </motion.h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="font-serif text-[3.2rem] sm:text-[4rem] lg:text-[5rem] leading-[1.08] font-bold italic text-[#C5A46D] mb-6"
+          >
+            Meets Elegance
+          </motion.h1>
 
-            {/* Name */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="font-serif text-6xl md:text-7xl lg:text-8xl font-bold text-[--burgundy] leading-none mb-4"
-            >
-              Nargis
-            </motion.h1>
+          {/* Divider */}
+          <motion.div
+            initial={{ opacity: 0, scaleX: 0 }}
+            animate={{ opacity: 1, scaleX: 1 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="origin-left w-16 h-px bg-[#C5A46D] mb-6"
+          />
 
-            {/* Profession */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="mb-6"
-            >
-              <h2 className="text-2xl md:text-3xl text-[--gold] font-serif tracking-wide">
-                Makeup Artist
-              </h2>
-            </motion.div>
+          {/* Sub-text */}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            className="text-[1.05rem] text-[#5C3D2E] leading-relaxed mb-8 max-w-[480px]"
+          >
+            Professional bridal makeup, engagement looks, and beauty transformations
+            crafted with precision and care. Serving brides and clients across Lucknow
+            with premium products and a personalised touch.
+          </motion.p>
 
-            {/* Tagline */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="mb-8"
-            >
-              <div className="flex flex-wrap items-center gap-3 text-lg md:text-xl text-[--dark] mb-5">
-                <span className="w-10 h-px bg-[--gold]" />
-
-                <span className="font-medium">
-                  Beauty
-                </span>
-
-                <span className="text-[--gold]">•</span>
-
-                <span className="font-medium">
-                  Makeover
-                </span>
-
-                <span className="text-[--gold]">•</span>
-
-                <span className="font-medium">
-                  Confidence
-                </span>
+          {/* Stats row */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            className="flex gap-8 mb-10"
+          >
+            {[
+              { value: '5+', label: 'Years Experience' },
+              { value: '500+', label: 'Happy Brides' },
+              { value: '1000+', label: 'Looks Created' },
+            ].map((stat) => (
+              <div key={stat.label} className="text-left">
+                <p className="font-serif text-2xl font-bold text-[#342820]">{stat.value}</p>
+                <p className="text-xs text-[#7A6558] tracking-wide mt-0.5">{stat.label}</p>
               </div>
-
-              <p className="text-gray-700 text-lg md:text-xl max-w-xl leading-relaxed">
-                Professional Makeup & Beauty Services in Lucknow
-              </p>
-
-              <p className="text-gray-600 mt-3 max-w-xl leading-relaxed">
-                Creating elegant bridal looks, party makeovers and
-                personalized beauty experiences that make you feel
-                confident and beautiful.
-              </p>
-            </motion.div>
-
-            {/* Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="flex flex-wrap gap-4"
-            >
-              <a
-                href="#contact"
-                className="gradient-burgundy text-white px-7 py-4 rounded-full font-semibold hover:shadow-xl hover:scale-105 transition-all duration-300 flex items-center gap-2"
-              >
-                Book Your Appointment
-                <ArrowRight className="w-5 h-5" />
-              </a>
-
-              <a
-                href="#services"
-                className="bg-white/90 backdrop-blur-sm text-[--burgundy] px-7 py-4 rounded-full font-semibold border-2 border-[--burgundy] hover:bg-[--burgundy] hover:text-white transition-all duration-300"
-              >
-                Explore Services
-              </a>
-            </motion.div>
-
-            {/* WhatsApp */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.8 }}
-              className="mt-6"
-            >
-              <a
-                href="https://wa.me/918303407836?text=Hello%20Nargis%20Makeup%20Artist%2C%20I%20would%20like%20to%20book%20an%20appointment.%20Please%20share%20availability."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-green-600 hover:text-green-700 font-semibold transition-colors"
-              >
-                <MessageCircle className="w-5 h-5" />
-                WhatsApp Us
-              </a>
-            </motion.div>
-
+            ))}
           </motion.div>
 
-          {/* RIGHT IMAGE */}
+          {/* CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="relative hidden md:block"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="flex flex-wrap gap-3"
           >
-
-            {/* Main image wrapper */}
-            <div className="relative w-full max-w-[540px] mx-auto h-[560px] lg:h-[620px] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white">
-
-              <Image
-                src="/images/hero-bridal.jpg"
-                alt="Professional Bridal Makeup by Nargis"
-                fill
-                sizes="(max-width: 1024px) 50vw, 540px"
-                className="object-cover"
-                priority
-              />
-
-              {/* Image overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[--burgundy]/60 via-transparent to-transparent" />
-
-              {/* Bottom label */}
-              <div className="absolute bottom-6 left-6 right-6">
-                <div className="bg-white/90 backdrop-blur-md rounded-2xl px-5 py-4 shadow-lg">
-                  <p className="font-serif text-xl font-bold text-[--burgundy]">
-                    Bridal Makeup
-                  </p>
-
-                  <p className="text-sm text-gray-600 mt-1">
-                    Elegance crafted for your special day
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Gold decorative frame */}
-            <div className="absolute -top-5 -right-5 w-32 h-32 border-t-4 border-r-4 border-[--gold] rounded-tr-[2rem] pointer-events-none" />
-
-            <div className="absolute -bottom-5 -left-5 w-32 h-32 border-b-4 border-l-4 border-[--gold] rounded-bl-[2rem] pointer-events-none" />
-
-            {/* Experience Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{
-                delay: 1,
-                duration: 0.5,
-              }}
-              className="absolute -bottom-8 -left-10 bg-white p-5 rounded-2xl shadow-2xl border border-[--gold]/20"
+            <button
+              onClick={() => handleNav('#contact')}
+              className="btn-gold flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium"
             >
-              <div className="flex items-center gap-4">
+              Book Appointment
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              onClick={() => handleNav('#services')}
+              className="btn-outline flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium"
+            >
+              Explore Services
+            </button>
+          </motion.div>
 
-                <div className="w-14 h-14 gradient-burgundy rounded-full flex items-center justify-center text-white font-bold text-xl">
-                  5+
-                </div>
-
-                <div>
-                  <p className="font-semibold text-[--dark]">
-                    Years of
-                  </p>
-
-                  <p className="text-sm text-gray-600">
-                    Experience
-                  </p>
-                </div>
-
-              </div>
-            </motion.div>
-
+          {/* WhatsApp link */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.75 }}
+            className="mt-6"
+          >
+            <a
+              href="https://wa.me/918303407836?text=Hello%20Nargis%20Makeup%20Artist%2C%20I%20would%20like%20to%20enquire%20about%20bridal%20makeup.%20Please%20share%20your%20availability."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-sm text-[#5C3D2E] hover:text-[#C5A46D] transition-colors font-medium"
+            >
+              <MessageCircle className="w-4 h-4 text-green-600" />
+              Chat on WhatsApp
+            </a>
           </motion.div>
         </div>
       </div>
+
+      {/* Bottom gold line */}
+      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#C5A46D]/20 z-10" />
     </section>
   );
 }

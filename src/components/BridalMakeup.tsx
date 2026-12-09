@@ -2,165 +2,185 @@
 
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Crown, Heart, Star, Sparkles } from 'lucide-react';
+import { Crown, Star, Heart, Sparkles, CheckCircle } from 'lucide-react';
 import Image from 'next/image';
 
-const bridalPackages = [
-  { 
+const bridalLooks = [
+  {
     icon: Crown,
-    name: 'Bridal Makeup', 
-    price: '₹5,999 से', 
-    description: 'Complete bridal makeup for your dream wedding',
-    features: ['HD Makeup', 'Hair Styling', 'Draping Assistance']
+    name: 'Bridal Makeup',
+    price: '₹5,999 से',
+    description: 'Complete bridal makeup for your dream wedding day',
+    features: ['HD Makeup', 'Hair Styling', 'Draping Assistance'],
   },
-  { 
+  {
     icon: Sparkles,
-    name: 'Engagement Makeup', 
-    price: '₹3,999 से', 
-    description: 'Look stunning at your engagement ceremony',
-    features: ['Premium Makeup', 'Hair Styling', 'Touch-ups']
+    name: 'Engagement Makeup',
+    price: '₹3,999 से',
+    description: 'Look stunning and radiant at your engagement ceremony',
+    features: ['Premium Makeup', 'Hair Styling', 'Touch-ups'],
   },
-  { 
+  {
     icon: Star,
-    name: 'Reception Makeup', 
-    price: '₹4,999 से', 
-    description: 'Glamorous look for your reception',
-    features: ['HD Makeup', 'Elegant Hair', 'Long Lasting']
+    name: 'Reception Makeup',
+    price: '₹4,999 से',
+    description: 'Glamorous look designed to shine at your reception',
+    features: ['HD Makeup', 'Elegant Hair', 'Long-lasting'],
   },
-  { 
+  {
     icon: Heart,
-    name: 'Haldi Makeup', 
-    price: '₹2,999 से', 
-    description: 'Natural & radiant look for haldi ceremony',
-    features: ['Natural Glow', 'Simple Styling', 'Waterproof']
+    name: 'Haldi Makeup',
+    price: '₹2,999 से',
+    description: 'Natural, radiant look for your haldi ceremony',
+    features: ['Natural Glow', 'Simple Styling', 'Waterproof'],
   },
 ];
 
+const highlights = [
+  'Professional HD Makeup',
+  'Complimentary Hair Styling',
+  'Premium Quality Products',
+  'Trial Session Available',
+  'Personalised Bridal Look',
+  'Home Service Available',
+];
+
 export default function BridalMakeup() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
+  const [leftRef, leftInView] = useInView({ triggerOnce: true, threshold: 0.1 });
+  const [gridRef, gridInView] = useInView({ triggerOnce: true, threshold: 0.08 });
+
+  const handleNav = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section id="bridal" className="py-20 bg-gradient-to-br from-white via-[--champagne]/20 to-white relative overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[--pink]/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[--burgundy]/5 rounded-full blur-3xl"></div>
+    <section id="bridal" className="py-24 lg:py-32" style={{ backgroundColor: '#FAF7F2' }}>
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-16">
-          {/* Left - Image */}
+        {/* Top – editorial layout */}
+        <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center mb-20">
+
+          {/* Image */}
           <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
+            ref={leftRef}
+            initial={{ opacity: 0, x: -40 }}
+            animate={leftInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative order-2 lg:order-1"
           >
-            <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl">
+            <div className="relative h-[480px] lg:h-[580px] rounded-2xl overflow-hidden">
               <Image
-                src="/bridal-makeup.jpg"
-                alt="Bridal Makeup"
+                src="/images/hero-bridal.jpg"
+                alt="Bridal Makeup by Nargis – Lucknow"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[--burgundy]/60 via-transparent to-transparent"></div>
-              
-              {/* Premium Badge */}
-              <div className="absolute top-8 left-8 bg-white/90 backdrop-blur-sm px-6 py-3 rounded-full">
-                <p className="text-[--burgundy] font-bold">Premium Bridal Services</p>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#342820]/50 via-transparent to-transparent" />
 
-              {/* Decorative Corners */}
-              <div className="absolute top-0 left-0 w-24 h-24 border-t-4 border-l-4 border-[--gold]"></div>
-              <div className="absolute bottom-0 right-0 w-24 h-24 border-b-4 border-r-4 border-[--gold]"></div>
+              {/* Overlay badge */}
+              <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-sm px-5 py-2.5 rounded-full border border-[#E8DDD6]">
+                <p className="text-xs font-semibold text-[#342820] tracking-wide">Premium Bridal Services</p>
+              </div>
             </div>
+
+            {/* Decorative frames */}
+            <div className="absolute -top-4 -right-4 w-20 h-20 border-t-2 border-r-2 border-[#C5A46D] rounded-tr-xl" />
+            <div className="absolute -bottom-4 -left-4 w-20 h-20 border-b-2 border-l-2 border-[#C5A46D] rounded-bl-xl" />
           </motion.div>
 
-          {/* Right - Content */}
+          {/* Text */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, x: 40 }}
+            animate={leftInView ? { opacity: 1, x: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.15 }}
+            className="order-1 lg:order-2"
           >
-            <div className="mb-6">
-              <span className="text-[--gold] font-semibold text-sm uppercase tracking-widest">
-                Special Occasions
-              </span>
-            </div>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-[--burgundy] mb-6">
-              Bridal Makeup
+            <p className="label-gold mb-4">Bridal Makeup</p>
+            <h2 className="font-serif text-[2.4rem] lg:text-[3rem] font-bold text-[#342820] leading-tight mb-3">
+              Your Most Memorable Look
             </h2>
-            <p className="text-gray-700 text-lg mb-8 leading-relaxed">
-              Your special day deserves a look you'll remember forever. Our expert bridal makeup services 
-              ensure you look absolutely stunning on the most important day of your life.
+            <div className="w-12 h-px bg-[#C5A46D] mb-6" />
+            <p className="text-[#5C3D2E] text-[0.97rem] leading-relaxed mb-8">
+              Your wedding day deserves a look that you will cherish forever. Nargis brings together 
+              expert technique, premium products, and genuine care to create a bridal look that 
+              perfectly reflects you — elegant, radiant, and unforgettable.
             </p>
 
-            <div className="space-y-4 mb-8">
-              {['Professional HD Makeup', 'Complimentary Hair Styling', 'Premium Products', 'Trial Session Available'].map((feature, i) => (
-                <motion.div
-                  key={feature}
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.5, delay: 0.3 + i * 0.1 }}
-                  className="flex items-center gap-3"
-                >
-                  <div className="w-6 h-6 gradient-gold rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xs">✓</span>
-                  </div>
-                  <span className="text-gray-700">{feature}</span>
-                </motion.div>
+            <div className="grid grid-cols-2 gap-3 mb-8">
+              {highlights.map((h) => (
+                <div key={h} className="flex items-center gap-2.5">
+                  <CheckCircle className="w-4 h-4 text-[#C5A46D] flex-shrink-0" />
+                  <span className="text-sm text-[#5C3D2E]">{h}</span>
+                </div>
               ))}
             </div>
 
-            <a
-              href="#contact"
-              className="gradient-burgundy text-white px-8 py-4 rounded-full font-medium hover:shadow-xl transform hover:scale-105 transition-all duration-300 inline-block"
+            <button
+              onClick={handleNav}
+              className="btn-gold px-7 py-3.5 rounded-full text-sm font-medium"
             >
               Book Bridal Consultation
-            </a>
+            </button>
           </motion.div>
         </div>
 
-        {/* Bridal Packages Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bridalPackages.map((pkg, index) => (
-            <motion.div
-              key={pkg.name}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border-2 border-transparent hover:border-[--gold] group"
+        {/* Bottom – bridal package cards */}
+        <div ref={gridRef}>
+          <div className="text-center mb-10">
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={gridInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5 }}
+              className="label-gold mb-2"
             >
-              <div className="w-14 h-14 gradient-burgundy rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <pkg.icon className="w-7 h-7 text-white" />
-              </div>
-              <h3 className="font-serif text-xl font-bold text-[--burgundy] mb-2">
-                {pkg.name}
-              </h3>
-              <p className="text-gray-600 text-sm mb-4">
-                {pkg.description}
-              </p>
-              <div className="text-[--burgundy] font-bold text-2xl mb-4">
-                {pkg.price}
-              </div>
-              <ul className="space-y-2 mb-4">
-                {pkg.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-2 text-sm text-gray-600">
-                    <div className="w-1.5 h-1.5 rounded-full bg-[--gold]"></div>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href="#contact"
-                className="block w-full text-center py-2 border-2 border-[--burgundy] text-[--burgundy] rounded-full font-medium hover:bg-[--burgundy] hover:text-white transition-all duration-300"
-              >
-                Book Now
-              </a>
-            </motion.div>
-          ))}
+              Bridal Occasions
+            </motion.p>
+            <motion.h3
+              initial={{ opacity: 0, y: 18 }}
+              animate={gridInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="font-serif text-[1.9rem] font-bold text-[#342820]"
+            >
+              Every Ceremony, Perfectly Styled
+            </motion.h3>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {bridalLooks.map((look, i) => {
+              const Icon = look.icon;
+              return (
+                <motion.div
+                  key={look.name}
+                  initial={{ opacity: 0, y: 28 }}
+                  animate={gridInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  className="card-luxury rounded-2xl p-6 group"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#EBD9D5] flex items-center justify-center mb-4 group-hover:bg-[#C5A46D] transition-colors duration-300">
+                    <Icon className="w-5 h-5 text-[#C5A46D] group-hover:text-white transition-colors duration-300" />
+                  </div>
+                  <h4 className="font-serif text-[1.05rem] font-semibold text-[#342820] mb-1">{look.name}</h4>
+                  <p className="text-xs text-[#7A6558] mb-3 leading-relaxed">{look.description}</p>
+                  <p className="text-[1.2rem] font-bold text-[#C5A46D] mb-4">{look.price}</p>
+                  <ul className="space-y-1.5 mb-5">
+                    {look.features.map((f) => (
+                      <li key={f} className="flex items-center gap-2 text-xs text-[#7A6558]">
+                        <div className="w-1 h-1 rounded-full bg-[#C5A46D]" />
+                        {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    onClick={handleNav}
+                    className="btn-outline w-full py-2 rounded-full text-xs font-medium"
+                  >
+                    Book Now
+                  </button>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

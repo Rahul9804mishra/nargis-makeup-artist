@@ -1,111 +1,152 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Menu, X, Phone } from 'lucide-react';
-import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
+
+const navLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#services', label: 'Services' },
+  { href: '#packages', label: 'Packages' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#testimonials', label: 'Testimonials' },
+  { href: '#contact', label: 'Contact' },
+];
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 60);
+
+      // Active section tracking
+      const sections = navLinks.map((l) => l.href.replace('#', ''));
+      for (const id of [...sections].reverse()) {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 120) {
+          setActiveSection(id);
+          break;
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { href: '#home', label: 'Home' },
-    { href: '#services', label: 'Services' },
-    { href: '#packages', label: 'Packages' },
-    { href: '#bridal', label: 'Bridal' },
-    { href: '#gallery', label: 'Gallery' },
-    { href: '#about', label: 'About' },
-    { href: '#contact', label: 'Contact' },
-  ];
+  const handleNav = (href: string) => {
+    setMenuOpen(false);
+    const id = href.replace('#', '');
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
-    <nav
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-lg py-3'
-          : 'bg-transparent py-5'
-      }`}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
+    <>
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? 'bg-white/98 backdrop-blur-md border-b border-[#E8DDD6] py-3 shadow-sm'
+            : 'bg-transparent py-5'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between">
+
           {/* Logo */}
-          <Link href="#home" className="flex flex-col">
-            <span className={`font-serif font-bold transition-all ${
-              isScrolled ? 'text-2xl' : 'text-3xl'
-            } text-[--burgundy]`}>
+          <a
+            href="#home"
+            onClick={(e) => { e.preventDefault(); handleNav('#home'); }}
+            className="flex flex-col leading-none group"
+          >
+            <span
+              className={`font-serif font-bold tracking-tight transition-all duration-300 ${
+                scrolled ? 'text-[1.6rem]' : 'text-[1.9rem]'
+              } text-[#342820]`}
+            >
               Nargis
             </span>
-            <span className={`text-xs tracking-[0.3em] transition-all ${
-              isScrolled ? 'text-[10px]' : 'text-xs'
-            } text-[--gold] uppercase`}>
+            <span className="text-[0.6rem] tracking-[0.3em] uppercase text-[#C5A46D] font-medium">
               Makeup Artist
             </span>
-          </Link>
+          </a>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="text-sm font-medium text-[--dark] hover:text-[--burgundy] transition-colors duration-300"
-              >
-                {link.label}
-              </a>
-            ))}
+          {/* Desktop Nav */}
+          <div className="hidden lg:flex items-center gap-7">
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.href.replace('#', '');
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => { e.preventDefault(); handleNav(link.href); }}
+                  className={`text-[0.78rem] font-medium tracking-wide transition-colors duration-200 relative group ${
+                    isActive ? 'text-[#C5A46D]' : scrolled ? 'text-[#342820] hover:text-[#C5A46D]' : 'text-[#342820] hover:text-[#C5A46D]'
+                  }`}
+                >
+                  {link.label}
+                  <span
+                    className={`absolute -bottom-0.5 left-0 h-px bg-[#C5A46D] transition-all duration-300 ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </div>
 
-          {/* CTA Button */}
-          <div className="hidden md:block">
-            <a
-              href="#contact"
-              className="gradient-burgundy text-white px-6 py-2.5 rounded-full text-sm font-medium hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center gap-2"
-            >
-              <Phone className="w-4 h-4" />
-              Book Appointment
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-[--burgundy] p-2"
+          {/* Book CTA */}
+          <a
+            href="#contact"
+            onClick={(e) => { e.preventDefault(); handleNav('#contact'); }}
+            className="hidden lg:inline-flex items-center gap-2 btn-gold px-6 py-2.5 rounded-full text-[0.78rem] font-medium tracking-wide"
           >
-            {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+            Book Appointment
+          </a>
+
+          {/* Mobile Hamburger */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="lg:hidden p-2 text-[#342820]"
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
 
         {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 animate-in slide-in-from-top">
+        <div
+          className={`lg:hidden overflow-hidden transition-all duration-300 ${
+            menuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+          } bg-white border-t border-[#E8DDD6]`}
+        >
+          <div className="px-5 py-4 space-y-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="block py-3 text-[--dark] hover:text-[--burgundy] transition-colors border-b border-gray-200"
+                onClick={(e) => { e.preventDefault(); handleNav(link.href); }}
+                className="flex items-center py-3 text-[0.9rem] text-[#342820] border-b border-[#F0E8E4] hover:text-[#C5A46D] transition-colors font-medium"
               >
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="gradient-burgundy text-white px-6 py-3 rounded-full text-sm font-medium mt-4 block text-center"
-            >
-              Book Appointment
-            </a>
+            <div className="pt-3 pb-1">
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); handleNav('#contact'); }}
+                className="block text-center btn-gold px-6 py-3 rounded-full text-sm font-medium"
+              >
+                Book Appointment
+              </a>
+            </div>
           </div>
-        )}
-      </div>
-    </nav>
+        </div>
+      </nav>
+    </>
   );
 }

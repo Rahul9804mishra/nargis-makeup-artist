@@ -1,12 +1,12 @@
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import WhyChoose from '@/components/WhyChoose';
 import Services from '@/components/Services';
-import BeautyCare from '@/components/BeautyCare';
-import NavratriSpecial from '@/components/NavratriSpecial';
 import BridalMakeup from '@/components/BridalMakeup';
 import Packages from '@/components/Packages';
+import BeautyCare from '@/components/BeautyCare';
+import NavratriSpecial from '@/components/NavratriSpecial';
 import HomeService from '@/components/HomeService';
-import WhyChoose from '@/components/WhyChoose';
 import Gallery from '@/components/Gallery';
 import Testimonials from '@/components/Testimonials';
 import Instagram from '@/components/Instagram';
@@ -17,23 +17,27 @@ import FloatingActions from '@/components/FloatingActions';
 
 export default function Home() {
   return (
-    <div className="font-sans">
+    <>
       <Navbar />
-      <Hero />
-      <Services />
-      <BeautyCare />
-      <NavratriSpecial />
-      <BridalMakeup />
-      <Packages />
-      <HomeService />
-      <WhyChoose />
-      <Gallery />
-      <Testimonials />
-      <Instagram />
-      <Contact />
-      <Location />
+
+      <main className="pb-16 md:pb-0">
+        <Hero />
+        <WhyChoose />
+        <Services />
+        <BridalMakeup />
+        <Packages />
+        <BeautyCare />
+        <NavratriSpecial />
+        <HomeService />
+        <Gallery />
+        <Testimonials />
+        <Instagram />
+        <Contact />
+        <Location />
+      </main>
+
       <Footer />
       <FloatingActions />
-    </div>
+    </>
   );
 }

@@ -13,7 +13,7 @@ export default function FloatingActions() {
   }, []);
 
   const whatsappMsg = encodeURIComponent(
-    'Hello Nargis Makeup Artist! 🌸 I would like to book an appointment. Please share your availability.'
+    'Hello Nargis Makeup Artist! I would like to book an appointment. Please share your availability.'
   );
 
   return (

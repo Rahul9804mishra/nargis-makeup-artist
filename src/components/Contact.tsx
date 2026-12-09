@@ -62,17 +62,17 @@ export default function Contact() {
 
   const buildWhatsAppMessage = () => {
     const lines = [
-      `Hello Nargis Makeup Artist! 🌸`,
+      `Hello Nargis Makeup Artist!`,
       ``,
       `I would like to book an appointment.`,
       ``,
-      `📌 *Name:* ${form.name}`,
-      `📱 *Phone:* ${form.phone}`,
-      `💄 *Service:* ${form.service}`,
+      `*Name:* ${form.name}`,
+      `*Phone:* ${form.phone}`,
+      `*Service:* ${form.service}`,
     ];
-    if (form.eventDate) lines.push(`📅 *Event Date:* ${form.eventDate}`);
-    if (form.eventLocation) lines.push(`📍 *Location:* ${form.eventLocation}`);
-    if (form.message) lines.push(`💬 *Message:* ${form.message}`);
+    if (form.eventDate) lines.push(`*Event Date:* ${form.eventDate}`);
+    if (form.eventLocation) lines.push(`*Location:* ${form.eventLocation}`);
+    if (form.message) lines.push(`*Message:* ${form.message}`);
     lines.push(``, `Please confirm my appointment. Thank you!`);
     return encodeURIComponent(lines.join('\n'));
   };
